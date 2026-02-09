@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Assistent d'IA",
+    "description": "Implementació d'algoritmes d'aprenentatge automàtic per a l'optimització de processos.",
+    "image": "ia.png",
+    "alt": "Il·lustració d'un xip de processador amb les lletres AI en blau brillant, representant la intel·ligència artificial."
+  },
+  {
+    "id": 2,
+    "title": "Gestió de Xarxes Socials",
+    "description": "Panell de control integral per a l'anàlisi i gestió de múltiples perfils socials.",
+    "image": "project-web.jpg",
+    "alt": "Pantalla de telèfon mòbil mostrant icones d'aplicacions de xarxes socials com Facebook, Instagram i LinkedIn en 3D."
+  }
+]

@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+
+import htmlIcon from '../assets/html.png';
+import cssIcon from '../assets/css-3.png';
+import jsIcon from '../assets/js.png';
+import figmaIcon from '../assets/figma.png';
+---
+
+<Layout title="Informació - Victor Quiñones">
+  <section class="info-container">
+    <h1 class="page-title">Informació</h1>
+    
+    <div class="bio">
+      <p class="intro">
+        Hola! Sóc el Victor. Sóc un estudiant de primer any de <strong>Desenvolupament d'Aplicacions Web (DAW)</strong> apassionat per crear experiències digitals.
+      </p>
+      <p>
+        Actualment m'estic formant en els fonaments del desenvolupament web. M'encanta aprendre com funcionen les coses per sota i cuidar els detalls visuals per crear interfícies netes i accessibles.
+      </p>
+      <p>
+        El meu objectiu és convertir-me en un desenvolupador Full Stack capaç de portar idees a la realitat.
+      </p>
+      
+      <p>
+        Si tens algun projecte en ment o simplement vols parlar de tecnologia, no dubtis en contactar-me a: <a href="mailto:victorqma.nuria@gmail.com" class="email-link">victorqma.nuria@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">Stack Tecnològic</h2>
+    <p class="section-desc">Les eines i tecnologies que utilitzo dia a dia:</p>
+
+    <div class="experience-list">
+      
+
+      <div class="experience-item">
+        <Image src={htmlIcon} alt="Logo HTML5" width={48} height={48} class="tech-icon" />
+        <div class="details">
+          <h3>HTML5</h3>
+          <span class="role">Estructura i Semàntica</span>
+        </div>
+      </div>
+
+
+      <div class="experience-item">
+        <Image src={cssIcon} alt="Logo CSS3" width={48} height={48} class="tech-icon" />
+        <div class="details">
+          <h3>CSS3</h3>
+          <span class="role">Disseny Responsive i Flexbox/Grid</span>
+        </div>
+      </div>
+
+
+      <div class="experience-item">
+        <Image src={jsIcon} alt="Logo JavaScript" width={48} height={48} class="tech-icon" />
+        <div class="details">
+          <h3>JavaScript</h3>
+          <span class="role">Lògica i Interactivitat</span>
+        </div>
+      </div>
+      
+
+      <div class="experience-item">
+        <Image src={figmaIcon} alt="Logo Figma" width={48} height={48} class="tech-icon" />
+        <div class="details">
+          <h3>Figma</h3>
+          <span class="role">Prototipatge i Disseny UI</span>
+        </div>
+      </div>
+
+    </div>
+
+   
+  </section>
+</Layout>
+
+<style>
+  .info-container {
+    max-width: 680px;
+    padding: 4rem 0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+    color: #111;
+  }
+
+  .bio p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 1.5rem;
+  }
+
+  .intro {
+    font-size: 1.25rem !important;
+    color: #111 !important;
+  }
+
+  .email-link {
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 500;
+  }
+
+  .divider {
+    height: 1px;
+    background: #eaeaea;
+    margin: 3rem 0;
+  }
+
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #111;
+  }
+
+  .section-desc {
+    color: #666;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .experience-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+
+
+
+  .tech-icon {
+    width: 48px; 
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0; 
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .details h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #111;
+  }
+
+  .role {
+    font-size: 0.95rem;
+    color: #555;
+    margin-top: 0.2rem;
+  }
+
+  .download-link {
+    display: inline-block;
+    margin-top: 3.5rem;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  
+  .download-link:hover {
+    color: #111;
+  }
+</style>
