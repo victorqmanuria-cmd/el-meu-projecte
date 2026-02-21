@@ -1,16 +1,17 @@
+
 [
   {
-    "id": 1,
-    "title": "Assistent d'IA",
-    "description": "Implementació d'algoritmes d'aprenentatge automàtic per a l'optimització de processos.",
+    "slug": "primer-projecte",
+    "title": "Assistent de IA per a barberies",
+    "description": "Una IA per ajudar als barbers a reservar les cites dels seus clients",
     "image": "ia.png",
-    "alt": "Il·lustració d'un xip de processador amb les lletres AI en blau brillant, representant la intel·ligència artificial."
+    "alt": "Il·lustració d'un xip de processador amb les lletres AI al centre sobre un fons degradat gris."
   },
   {
-    "id": 2,
-    "title": "Gestió de Xarxes Socials",
-    "description": "Panell de control integral per a l'anàlisi i gestió de múltiples perfils socials.",
+    "slug": "segon-projecte",
+    "title": "App de control parental",
+    "description": "App per a que els pares controlin el temps que els seus fills passen a les xarxes socials,jocs,...",
     "image": "project-web.jpg",
-    "alt": "Pantalla de telèfon mòbil mostrant icones d'aplicacions de xarxes socials com Facebook, Instagram i LinkedIn en 3D."
+    "alt": "Vista en primer pla d'una pantalla de telèfon mòbil amb diverses icones d'aplicacions de xarxes socials com Instagram, Facebook i WhatsApp."
   }
 ]

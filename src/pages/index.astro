@@ -3,25 +3,24 @@ import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import projectsData from '../data/projects.json';
 
-// --- LÓGICA DE IMÁGENES ---
-const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}');
 
-// Datos simulados para "Writing" TRADUCIDOS AL CATALÁN
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif,PNG,JPG}');
+
 const posts = [
   {
-    title: "Afrontant les revisions de codi",
-    date: "23 Maig 2025",
-    desc: "Alguns pensaments i experiència personal sobre com fer bones code reviews."
+    title: "Per què he triat Astro per al meu portfolio de 1r de DAW",
+    date: "21 Febrer 2026",
+    desc: "Explorant els avantatges de les 'Astro Islands' i com la velocitat de càrrega influeix en l'experiència d'usuari."
   },
   {
-    title: "Configuració Monorepo amb Next.js i Turborepo",
-    date: "18 Maig 2025",
-    desc: "Un cop d'ull a la meva configuració actual per gestionar grans projectes."
+    title: "De HTML estàtic a rutes dinàmiques: El meu aprenentatge",
+    date: "15 Febrer 2026",
+    desc: "Com gestionar dades JSON per crear pàgines automàticament i optimitzar el flux de treball d'un programador."
   },
   {
-    title: "El futur de CSS: Container Queries",
-    date: "23 Set 2024",
-    desc: "Explorant com canviarà la maquetació web amb les noves consultes de contenidor."
+    title: "El meu stack preferit per a 2026: Simplicitat i potència",
+    date: "02 Gener 2026",
+    desc: "Una reflexió sobre per què prefereixo eines que prioritzen el rendiment i el codi net per davant de frameworks pesats."
   }
 ];
 ---
@@ -49,39 +48,43 @@ const posts = [
     <h3 class="section-title">Projectes Personals</h3>
     <p class="section-desc">A continuació hi ha una selecció de projectes recents en els quals he treballat.</p>
     
-    <div class="projects-grid">
-      {
-        projectsData.map((project) => {
-          const imagePath = `/src/assets/${project.image}`;
-          const imageImport = images[imagePath];
+   <div class="projects-grid">
+  {
+    projectsData.map((project) => {
+      const imagePath = `/src/assets/${project.image}`;
+      const imageImport = images[imagePath];
 
-          return (
-            <article class="project-card">
-              <div class="card-content">
-                {imageImport ? (
-                   <div class="image-wrapper">
-                      <Image 
-                        src={imageImport()} 
-                        alt={project.alt}
-                        width={800}
-                        height={500}
-                        class="project-img"
-                      />
-                   </div>
-                ) : (
-                  <div class="image-placeholder">Imatge no trobada</div>
-                )}
-                
-                <div class="project-info">
-                  <h4>{project.title}</h4>
-                  <p>{project.description}</p>
-                </div>
+      return (
+        <a href={`/projectes/${project.slug}`} class="project-link">
+          <article class="project-card">
+            <div class="card-content">
+              {imageImport ? (
+                 <div class="image-wrapper">
+                    <Image 
+                      src={imageImport()} 
+                      alt={project.alt}
+                      width={800}
+                      height={500}
+                      class="project-img"
+                    />
+                 </div>
+              ) : (
+                <div class="image-placeholder">Imatge no trobada</div>
+              )}
+              
+              <div class="project-info">
+                <h4>{project.title}</h4>
+                <p>{project.description}</p>
               </div>
-            </article>
-          );
-        })
-      }
-    </div>
+            </div>
+          </article>
+        </a>
+      );
+    })
+  }
+</div>
+
+
   </section>
 
 
@@ -109,7 +112,11 @@ const posts = [
 </Layout>
 
 <style>
- 
+  .project-link {
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
   .hero {
     padding: 6rem 0 4rem 0;
     max-width: 680px;

@@ -1,8 +1,141 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// Datos de los artículos (puedes añadir más aquí en el futuro)
+const posts = [
+  {
+    title: "Per què he triat Astro per al meu portfolio de 1r de DAW",
+    date: "21 Febrer 2026",
+    desc: "Explorant els avantatges de les 'Astro Islands' i com la velocitat de càrrega influeix en l'experiència d'usuari."
+  },
+  {
+    title: "De HTML estàtic a rutes dinàmiques: El meu aprenentatge",
+    date: "15 Febrer 2026",
+    desc: "Com gestionar dades JSON per crear pàgines automàticament i optimitzar el flux de treball d'un programador."
+  },
+  {
+    title: "El meu stack preferit per a 2026: Simplicitat i potència",
+    date: "02 Gener 2026",
+    desc: "Una reflexió sobre per què prefereixo eines que prioritzen el rendiment i el codi net per davant de frameworks pesats."
+  }
+];
 ---
 
-<Layout title="Escrits">
-    <h1>Els meus articles</h1>
-    <p>Recull de textos i fitxes.</p>
+<Layout title="Escrits | Victor Quiñones">
+  <main class="writing-container">
+    <header class="page-header">
+      <h1>Escrits</h1>
+      <p class="subtitle">Pensaments sobre desenvolupament web, aprenentatge i tecnologia.</p>
+    </header>
+
+    <div class="writing-list">
+      {posts.map(post => (
+        <article class="writing-item">
+          <div class="writing-header">
+            <h2>{post.title}</h2>
+            <span class="date">{post.date}</span>
+          </div>
+          <p>{post.desc}</p>
+        </article>
+      ))}
+    </div>
+
+    <footer class="back-home">
+      <a href="/" class="btn-back">← Tornar a l'inici</a>
+    </footer>
+  </main>
 </Layout>
+
+<style>
+  .writing-container {
+    max-width: 720px;
+    margin: 6rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .page-header {
+    margin-bottom: 4rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    color: #111;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .writing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .writing-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+  }
+
+  .writing-item:last-child {
+    border-bottom: none;
+  }
+
+  .writing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+  }
+
+  .date {
+    font-size: 0.9rem;
+    color: #999;
+    font-family: monospace;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .back-home {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .btn-back {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .btn-back:hover {
+    color: #111;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 2.5rem; }
+    .writing-header { flex-direction: column; gap: 0.2rem; }
+  }
+</style>

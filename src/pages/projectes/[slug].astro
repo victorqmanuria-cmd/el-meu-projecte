@@ -1,0 +1,75 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import projectsData from '../../data/projects.json';
+import { Image } from 'astro:assets';
+
+// 1. Generar las rutas para cada proyecto basado en el slug del JSON
+export async function getStaticPaths() {
+  return projectsData.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+// 2. Obtener los datos del proyecto de las props
+const { project } = Astro.props;
+
+// 3. Lógica para cargar la imagen igual que en el index
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/*.{jpeg,jpg,png,gif}');
+const imagePath = `/src/assets/${project.image}`;
+const imageImport = images[imagePath];
+---
+
+<Layout title={`${project.title} | Victor Quiñones`}>
+  <main class="project-detail">
+    <a href="/" class="back-link">← Tornar a l'inici</a>
+    
+    <h1>{project.title}</h1>
+    
+    <div class="hero-image">
+      {imageImport ? (
+        <Image 
+          src={imageImport()} 
+          alt={project.alt} 
+          width={1200} 
+          height={600}
+        />
+      ) : (
+        <div class="placeholder">Imatge no disponible</div>
+      )}
+    </div>
+
+    <div class="content">
+      <p class="description">{project.description}</p>
+      </div>
+  </main>
+</Layout>
+
+<style>
+  .project-detail {
+    max-width: 800px;
+    margin: 4rem auto;
+    padding: 0 1rem;
+  }
+  .back-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  h1 {
+    font-size: 3rem;
+    margin: 1.5rem 0;
+    letter-spacing: -1px;
+  }
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+  }
+  .description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #444;
+  }
+</style>

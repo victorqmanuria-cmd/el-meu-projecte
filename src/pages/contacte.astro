@@ -2,7 +2,91 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Contacte">
-    <h1>Contacta'm</h1>
-    <p>Formulari o correu electrònic.</p>
-</Layout>   
+<Layout title="Contacte | Victor Quiñones">
+  <main class="contact-container">
+    <header class="contact-header">
+      <h1>Contacte</h1>
+    </header>
+
+    <section class="contact-content">
+      <p>
+        Si vols posar-te en contacte amb mi, pots fer-ho a través dels següents canals. 
+        Actualment estic obert a nous projectes.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+            
+          <strong>Email</strong>
+          <a href="mailto:el-teu-email@gmail.com">victorqma.nuria@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <strong>Twitter</strong>
+          <a href="https://twitter.com/@victor_dev" target="_blank">@victor_dev</a>
+        </div>
+        <div class="contact-item">
+          <strong>GitHub</strong>
+          <a href="https://github.com/victorqmanuria-cmd" target="_blank">victorqmanuria-cmd</a>
+        </div>
+       
+    
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .contact-container {
+    max-width: 700px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .contact-header h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    letter-spacing: -1.5px;
+    border-bottom: 1px solid #eaeaea;
+    padding-bottom: 1rem;
+  }
+
+  .contact-content p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 3rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contact-item strong {
+    font-size: 1.1rem;
+    color: #111;
+  }
+
+  .contact-item a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item a:hover {
+    color: #111;
+  }
+
+  @media (max-width: 480px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
